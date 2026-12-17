@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SkyBound 3D — Aeroplane Flying Prototype</title>
+  <link rel="stylesheet" href="./style.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="game-container"></div>
+
+  <!-- Aviation HUD -->
+  <div id="hud" class="hud hidden">
+    <div class="hud-top">
+      <div class="hud-card">
+        <span class="hud-label">CHECKPOINTS</span>
+        <span id="hud-checkpoints" class="hud-value">0 / 10</span>
+      </div>
+      <div class="hud-card hud-timer-card">
+        <span class="hud-label">TIME REMAINING</span>
+        <span id="hud-timer" class="hud-value">01:30</span>
+      </div>
+      <div class="hud-card hud-actions">
+        <button id="btn-mute" class="icon-btn" title="Toggle Sound">🔊 Sound On</button>
+      </div>
+    </div>
+
+    <div class="hud-bottom">
+      <div class="hud-gauge">
+        <span class="hud-label">AIRSPEED</span>
+        <div class="gauge-row">
+          <span id="hud-speed" class="hud-value">0</span>
+          <span class="hud-unit">KTS</span>
+        </div>
+        <div class="gauge-bar"><div id="bar-speed" class="gauge-fill"></div></div>
+      </div>
+
+      <div class="hud-controls-hint">
+        <span><b>W / ↑</b> Throttle+</span>
+        <span><b>S / ↓</b> Slow</span>
+        <span><b>A / D</b> Turn</span>
+        <span><b>Q / E</b> Climb / Dive</span>
+        <span><b>Space</b> Boost</span>
+      </div>
+
+      <div class="hud-gauge">
+        <span class="hud-label">ALTITUDE</span>
+        <div class="gauge-row">
+          <span id="hud-altitude" class="hud-value">0</span>
+          <span class="hud-unit">M</span>
+        </div>
+        <div class="gauge-bar"><div id="bar-altitude" class="gauge-fill alt-fill"></div></div>
+      </div>
+    </div>
+
+    <div id="boost-indicator" class="boost-badge hidden">AFTERBURNER BOOST</div>
+  </div>
+
+  <!-- Start Screen -->
+  <div id="screen-start" class="overlay">
+    <div class="modal">
+      <div class="badge">FLIGHT PROTOTYPE</div>
+      <h1>SkyBound 3D</h1>
+      <p class="subtitle">
+        Pilot your fixed-wing aircraft through all <strong>10 sky checkpoints</strong> before the timer runs out. Avoid crashing into the ocean or mountain peaks!
+      </p>
+      <div class="controls-grid">
+        <div><kbd>W</kbd> / <kbd>↑</kbd> Increase Speed</div>
+        <div><kbd>S</kbd> / <kbd>↓</kbd> Slow Down</div>
+        <div><kbd>A</kbd> / <kbd>←</kbd> Turn Left</div>
+        <div><kbd>D</kbd> / <kbd>→</kbd> Turn Right</div>
+        <div><kbd>Q</kbd> / <kbd>E</kbd> Pitch Up / Down</div>
+        <div><kbd>Space</kbd> Speed Boost</div>
+      </div>
+      <p class="mouse-tip">Tip: You can also move the mouse vertically while holding left-click to pitch.</p>
+      <button id="btn-start" class="primary-btn">Start Flight</button>
+    </div>
+  </div>
+
+  <!-- Win Screen -->
+  <div id="screen-win" class="overlay hidden">
+    <div class="modal win-modal">
+      <div class="badge win-badge">MISSION COMPLETE</div>
+      <h1>Course Cleared!</h1>
+      <p id="win-summary" class="subtitle">You flew through all checkpoints safely.</p>
+      <button id="btn-restart-win" class="primary-btn">Fly Again</button>
+    </div>
+  </div>
+
+  <!-- Game Over Screen -->
+  <div id="screen-lose" class="overlay hidden">
+    <div class="modal lose-modal">
+      <div class="badge lose-badge">FLIGHT TERMINATED</div>
+      <h1 id="lose-title">Game Over</h1>
+      <p id="lose-reason" class="subtitle">Your flight ended before completing the route.</p>
+      <button id="btn-restart-lose" class="primary-btn">Restart Flight</button>
+    </div>
+  </div>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
